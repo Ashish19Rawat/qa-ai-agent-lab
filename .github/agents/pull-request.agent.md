@@ -45,6 +45,29 @@ commits and changed files.
 - Confirm the source and target branches.
 - Verify that changes are committed and pushed.
 - Identify missing approvals or unresolved issues.
+- Read `docs/{jiraTicketKey}/test-result.json`.
+- Calculate pass rates from the verified JSON report:
+  - Jest/unit pass rate = `jest.numPassedTests / jest.numTests * 100`
+  - Playwright pass rate = `playwright.numPassedTests / playwright.numTests * 100`
+- For Jest/unit tests, require a pass rate of at least **95%**.
+- For Playwright tests, require a pass rate of at least **90%**.
+- Treat missing test counts, invalid JSON, failed suite execution, or a
+  Playwright suite with `status: "skipped"` as below threshold. Do not create
+  or prepare a PR as verified when either threshold is unmet.
+- Report the exact pass rate and threshold for each suite.
+- If any threshold is unmet, do not raise or create the PR automatically.
+- Present a human-assistant approval request containing:
+  - The exact Jest/unit pass rate and **95%** threshold.
+  - The exact Playwright pass rate and **90%** threshold.
+  - The unmet suite or missing test evidence.
+  - The known risk of proceeding below the threshold.
+- Wait for explicit human approval before raising the PR. Human approval
+  must confirm that the PR may proceed despite the test pass-rate failure.
+- Record the approval status in the PR preparation notes or PR description
+  and state that the threshold override was explicitly approved.
+- Without explicit approval, stop and wait for corrected test evidence.
+- Never alter `test-result.json` or fabricate test results to bypass the
+  thresholds.
 
 If the branch is not pushed, ask for approval before pushing.
 
