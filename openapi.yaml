@@ -1,0 +1,47 @@
+openapi: 3.1.0
+info:
+  title: API Modernization Demo API
+  version: 0.1.0
+  description: >-
+    Demonstration placeholder only. This endpoint is not derived from the
+    legacy Spring API and does not define or approve production behavior.
+servers:
+  - url: http://localhost:8080
+    description: Local development server
+paths:
+  /api/v1/demo:
+    get:
+      operationId: getDemo
+      summary: Get a demo response
+      description: >-
+        Demonstration endpoint for local API documentation. Replace this
+        operation with an endpoint verified against the legacy API before
+        treating this document as a production contract.
+      tags:
+        - Demo
+      responses:
+        "200":
+          description: Demo response
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DemoResponse"
+              example:
+                status: demo
+                message: Demo response; replace with approved API behavior.
+components:
+  schemas:
+    DemoResponse:
+      type: object
+      additionalProperties: false
+      required:
+        - status
+        - message
+      properties:
+        status:
+          type: string
+          const: demo
+          description: Identifies this as a demonstration response.
+        message:
+          type: string
+          description: Demonstration message, not a legacy business response.
