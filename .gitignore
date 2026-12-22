@@ -1,0 +1,4 @@
+.vscode/atlassian-api.local.json
+node_modules/
+dist/
+coverage/

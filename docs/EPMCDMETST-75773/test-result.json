@@ -1,0 +1,47 @@
+{
+  "ticketKey": "EPMCDMETST-75773",
+  "status": "passed",
+  "executionMode": "sequential",
+  "startedAt": "2026-12-14T09:29:52.1453715Z",
+  "completedAt": "2026-12-14T09:29:55.1470322Z",
+  "jest": {
+    "status": "passed",
+    "exitCode": 0,
+    "numSuites": 1,
+    "numPassedSuites": 1,
+    "numFailedSuites": 0,
+    "numTests": 2,
+    "numPassedTests": 2,
+    "numFailedTests": 0,
+    "numPendingTests": 0,
+    "durationMs": 1503,
+    "testFiles": [
+      {
+        "path": "src/API/__tests__/demo.test.ts",
+        "status": "passed",
+        "tests": 2,
+        "passed": 2,
+        "failed": 0,
+        "pending": 0
+      }
+    ]
+  },
+  "playwright": {
+    "status": "skipped",
+    "exitCode": null,
+    "numSuites": 0,
+    "numTests": 0,
+    "numPassedTests": 0,
+    "numFailedTests": 0,
+    "numSkippedTests": 0,
+    "durationMs": 0,
+    "reason": "Playwright is not configured in this repository."
+  },
+  "summary": {
+    "totalSuites": 1,
+    "totalTests": 2,
+    "passedTests": 2,
+    "failedTests": 0,
+    "skippedTests": 0
+  }
+}
